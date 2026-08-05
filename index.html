@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mondrian Fund Book — Four-Gate Review (verified financials)</title>
+<style>
+:root{--ink:#14171c;--ink2:#3a424d;--paper:#eef0f2;--card:#fbfcfd;--line:#d5dae0;--line2:#b4bcc6;
+--pass:#1f6f5c;--passbg:#dcefe9;--fail:#9a3b3b;--failbg:#f3e2e1;--part:#8a6d1e;--partbg:#f1e9d4;
+--slate:#5a6472;--accent:#155e63;--accent2:#b5522f;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+header.mast{border-bottom:2px solid var(--ink);padding:34px 0 22px}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent2);font-weight:600}
+h1{font-family:Georgia,serif;font-weight:700;font-size:clamp(28px,4.6vw,46px);line-height:1.03;letter-spacing:-.015em;margin:.22em 0 .12em}
+.sub{color:var(--slate);max-width:74ch;font-size:15px}
+.mast-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink2)}
+.mast-meta b{color:var(--ink);font-weight:600}
+.verify-banner{margin-top:16px;padding:12px 16px;background:var(--passbg);border-left:4px solid var(--pass);font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.verify-banner b{color:var(--ink);font-weight:600}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line2);display:flex;gap:2px;flex-wrap:wrap;padding-top:4px}
+.tab-btn{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.03em;background:none;border:none;cursor:pointer;padding:14px 16px 12px;color:var(--slate);border-bottom:3px solid transparent;transition:.15s;text-transform:uppercase;font-weight:500}
+.tab-btn:hover{color:var(--ink)}.tab-btn.active{color:var(--ink);border-bottom-color:var(--accent2);font-weight:600}
+.tab-btn .n{color:var(--accent2);margin-left:6px;font-size:11px}
+section.pane{display:none;padding:30px 0 80px}section.pane.active{display:block;animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2.ph{font-family:Georgia,serif;font-size:25px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.lead{color:var(--slate);max-width:80ch;font-size:14.5px;margin-bottom:22px}.lead strong{color:var(--ink)}
+.count-strip{display:flex;flex-wrap:wrap;gap:0;margin-bottom:22px;border:1px solid var(--line2)}
+.cc-cell{flex:1;min-width:118px;padding:15px 18px;border-right:1px solid var(--line)}.cc-cell:last-child{border-right:none}
+.cc-cell .num{font-family:Georgia,serif;font-size:29px;font-weight:700;line-height:1}
+.cc-cell .lab{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);margin-top:6px;display:block}
+.c1 .num{color:var(--pass)}.c2 .num{color:#37597c}.c3 .num{color:var(--part)}.c4 .num{color:var(--fail)}
+.gatekey{display:flex;flex-wrap:wrap;gap:9px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent2);padding:13px 17px;margin-bottom:16px;font-size:12px}
+.gatekey .g{font-family:"IBM Plex Mono",monospace;color:var(--accent2);font-weight:600}
+.filterbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;align-items:center}
+.filterbar .l{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--slate);letter-spacing:.1em;text-transform:uppercase;margin-right:4px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--line2);background:var(--card);padding:5px 12px;cursor:pointer;color:var(--ink2);transition:.12s}
+.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line2)}
+table.m{border-collapse:collapse;width:100%;min-width:1080px;background:var(--card);font-size:13px}
+table.m thead th{background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:11px 9px;text-align:left;position:sticky;top:0}
+table.m thead th.c{text-align:center}
+table.m thead th.r{text-align:right}
+table.m tbody td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+table.m tbody tr:hover{background:#fff}
+.co{font-weight:600}.tkr{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--slate);display:block;margin-top:1px}
+.nwtag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:8px;letter-spacing:.05em;background:var(--accent2);color:#fff;padding:1px 4px;border-radius:2px;margin-left:5px;vertical-align:middle}
+td.g{text-align:center}
+.tick{display:inline-block;width:21px;height:21px;line-height:21px;text-align:center;border-radius:3px;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:11px}
+.tp{background:var(--passbg);color:var(--pass)}.tf{background:var(--failbg);color:var(--fail)}.tx{background:var(--partbg);color:var(--part)}
+td.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:11.5px;white-space:nowrap}
+.dd-bad{color:var(--fail);font-weight:600}.dd-mid{color:var(--part)}
+.cat-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.04em;padding:3px 6px;border-radius:2px;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.k1{background:var(--passbg);color:var(--pass)}.k2{background:#e4ebf2;color:#37597c}.k3{background:var(--partbg);color:var(--part)}.k4{background:var(--failbg);color:var(--fail)}
+.verdict{font-size:11.5px;line-height:1.4;color:var(--ink2);max-width:42ch}
+.note{font-size:12.5px;color:var(--slate);margin-top:20px;border-top:1px solid var(--line);padding-top:14px;max-width:88ch}
+.cardgrid{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line2);padding:20px 22px}
+.card.like{border-top:4px solid var(--pass)}.card.sell{border-top:4px solid var(--fail)}
+.chd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.cnm{font-family:Georgia,serif;font-size:20px;font-weight:700}
+.cval{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--accent);margin-top:5px;letter-spacing:.02em}
+.cgates{display:flex;gap:5px;margin:11px 0 13px;flex-wrap:wrap}
+.cg{font-family:"IBM Plex Mono",monospace;font-size:10px;padding:4px 9px;border-radius:2px;display:flex;gap:5px;align-items:center}
+.cg .lb{opacity:.65}
+.cbody{font-size:14px;color:var(--ink2)}.cbody strong{color:var(--ink)}
+.cso{margin-top:11px;padding:11px 13px;background:var(--paper);border-left:3px solid var(--slate);font-size:13px}
+.cso .sl{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2);font-weight:600;display:block;margin-bottom:4px}
+.cswap{margin-top:11px;padding:10px 13px;background:var(--failbg);border-left:3px solid var(--fail);font-size:13px}
+.cswap .sl{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--fail);font-weight:600;display:block;margin-bottom:4px}
+.cswap strong,.cso strong{color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:20px 0 36px;font-size:11.5px;color:var(--slate);font-family:"IBM Plex Mono",monospace}
+@media(max-width:640px){.verdict{max-width:none}h1{font-size:28px}}
+</style></head><body>
+<header class="mast"><div class="wrap">
+<span class="eyebrow">Mondrian Global Equity Value · Four-Gate Review</span>
+<h1>The fund book, on verified numbers</h1>
+<p class="sub">All 55 disclosed holdings run through the four gates, with every Gate-4 read anchored to live Capital IQ valuations (5 Aug 2026) — LTM and forward P/E, price-to-book, dividend yield, and drawdown from the 52-week high. Categories are ours; the multiples are CIQ's.</p>
+<div class="mast-meta"><span><b>Source</b> S&P Capital IQ export · 5 Aug 2026</span><span><b>Holdings</b> 55</span><span><b>Gate 3 weighted highest</b> owned mechanism &gt; sector adjacency</span></div>
+<div class="verify-banner"><b>Read this first — LTM vs forward.</b> Several names have LTM P/E distorted by one-offs: <b>Merck &amp; Co</b> (101x LTM → 15x fwd, charge), <b>Alphabet</b> (18x LTM → 27x fwd, investment gains flatter trailing), <b>Sanofi</b> (23x → 8.5x, LOE bridge clearing), <b>Samsung</b> (11x → 3.8x, memory-cycle recovery), <b>Workday/CNH/DuPont</b> (trough or negative LTM). Where they diverge, the gate read uses the honest figure and says so. Drawdown is the overhang-vs-impairment tell: deep de-rates cluster in Cat 1/3 (overhangs); Cat 4 names mostly have <em>small</em> drawdowns and fail on moat/mechanism, not price.</div>
+</div></header>
+<nav class="tabs wrap" style="max-width:1240px">
+<button class="tab-btn active" data-tab="all">All Holdings<span class="n">55</span></button>
+<button class="tab-btn" data-tab="like">Names We'd Back<span class="n">10</span></button>
+<button class="tab-btn" data-tab="sell">Sell Candidates<span class="n">11</span></button>
+<button class="tab-btn" data-tab="method">Method</button>
+</nav>
+<section class="pane active" id="all"><div class="wrap">
+<h2 class="ph">Every holding, gate by gate</h2>
+<p class="lead">A clean screen <strong>raises</strong> the burden of proof. The most-weighted gate is <strong>Gate 3</strong> — a named, owned causal chain from a durable trend to this firm's economics. Penetration curves, roll-ups and sector adjacency fail it. Names tagged <span class="nwtag">NEW</span> are fund holdings that weren't in the original review set.</p>
+<div class="count-strip">
+<div class="cc-cell c1"><div class="num">10</div><span class="lab">Deep-dive · Cat 1</span></div>
+<div class="cc-cell c2"><div class="num">11</div><span class="lab">Great biz · full mult · Cat 2</span></div>
+<div class="cc-cell c3"><div class="num">23</div><span class="lab">Watchlist · Cat 3</span></div>
+<div class="cc-cell c4"><div class="num">11</div><span class="lab">Sell / Ignore · Cat 4</span></div></div>
+<div class="gatekey"><span><b>Gates:</b></span><span><span class="g">G1</span> Moat</span><span><span class="g">G2</span> Overhang≠impairment</span><span><span class="g">G3</span> Owned tailwind</span><span><span class="g">G4</span> Valuation/FCF</span><span style="margin-left:auto"><span class="tick tp">P</span> pass <span class="tick tx">~</span> partial <span class="tick tf">F</span> fail</span></div>
+<div class="filterbar"><span class="l">Filter</span>
+<button class="chip on" data-f="all">All</button><button class="chip" data-f="1">Cat 1</button><button class="chip" data-f="2">Cat 2</button><button class="chip" data-f="3">Cat 3</button><button class="chip" data-f="4">Sell/Ignore</button></div>
+<div class="tblwrap"><table class="m"><thead><tr>
+<th>Company</th><th class="c">G1</th><th class="c">G2</th><th class="c">G3</th><th class="c">G4</th>
+<th class="r">P/E</th><th class="r">Fwd P/E</th><th class="r">P/B</th><th class="r">Yld%</th><th class="r">Draw%</th>
+<th>Cat</th><th>Read</th></tr></thead><tbody id="mbody"></tbody></table></div>
+<p class="note">P/E, Fwd P/E, P/B, dividend yield and 52-week drawdown are from the S&P Capital IQ export dated 5 Aug 2026. "Draw%" is price vs 52-week high — the single best overhang-vs-impairment signal, read alongside whether the forward multiple is falling (impairment) or the trailing is depressed by a resolvable one-off (overhang).</p>
+</div></section>
+<section class="pane" id="like"><div class="wrap">
+<h2 class="ph">The names we'd back</h2>
+<p class="lead">Cat 1 — each clears the moat, owns its tailwind, and the price gives you something the verified numbers confirm (a resolvable overhang, or a forward multiple that re-rates as a one-off unwinds). Second-order note flags where the read diverges from consensus.</p>
+<div class="cardgrid" id="likegrid"></div></div></section>
+<section class="pane" id="sell"><div class="wrap">
+<h2 class="ph">Sell candidates — and the cleaner expression</h2>
+<p class="lead">These fail on a non-negotiable: weak/rented moat or no owned tailwind. Note most carry <em>small</em> drawdowns — they're not cheap-and-broken, they're fairly-priced-and-structurally-weak, which is the harder sell to see. Replacement weighted toward names the fund already holds.</p>
+<div class="cardgrid" id="sellgrid"></div></div></section>
+<section class="pane" id="method"><div class="wrap">
+<h2 class="ph">How the gates work</h2>
+<p class="lead">Four sequential gates. Category is a function of gates cleared AND price — Cat 1 vs Cat 2 is a valuation/edge distinction, not a quality one.</p>
+<p class="note" style="border-top:none"><b>Gate 1 — Moat:</b> switching costs, pricing power, asset/tenure lock, or hard-to-replicate process. Serial acquirers fail structurally. &nbsp; <b>Gate 2 — Overhang≠impairment:</b> a specific resolvable misread, independent of the chart; permanent deterioration is impairment and fails; a fair price on a compounder passes. &nbsp; <b>Gate 3 (highest weight) — Owned tailwind:</b> named causal chain trend→firm; adjacency fails. &nbsp; <b>Gate 4 — Valuation/FCF:</b> real cash behind earnings and a price that doesn't already bank the good news, read on the honest (LTM or forward) multiple. &nbsp;&nbsp; <b>Cat 1</b> deep-dive (price gives you something) · <b>Cat 2</b> great business full multiple (own the earnings) · <b>Cat 3</b> watchlist (one open gate, dateable) · <b>Cat 4</b> sell/ignore (weak moat or no owned tailwind).</p>
+</div></section>
+<footer><div class="wrap">GARP FOUR-GATE REVIEW · MONDRIAN GLOBAL EQUITY VALUE · VALUATIONS PER S&P CAPITAL IQ 5 AUG 2026 · CATEGORIES ARE OURS · LTM P/E DISTORTED BY ONE-OFFS ON SEVERAL NAMES — SEE FORWARD COLUMN</div></footer>
+<script>
+const HOLDINGS=[
+{n:"Bank of America",tk:"NYSE:BAC",cat:3,g:["P","~","~","P"],pe:14.6,pef:12.7,pb:1.6,dy:2.0,dd:-0,nw:false,v:"Deposit-scale moat; 14.6x / 12.7x, at highs. NII rate-borrowed. Quality bank, fair price. Cat 3."},
+{n:"Wells Fargo & Company",tk:"NYSE:WFC",cat:3,g:["P","P","~","P"],pe:13.0,pef:12.0,pb:1.6,dy:2.2,dd:-9,nw:false,v:"Asset-cap-era overhang is the classic resolvable question; 13x / 12x, down 9%, self-help owned. Closest to Cat 1 of the banks. Cat 3."},
+{n:"The Charles Schwab",tk:"NYSE:SCHW",cat:3,g:["P","~","P","~"],pe:19.7,pef:14.9,pb:3.7,dy:1.2,dd:-0,nw:false,v:"Client-asset gathering moat; 20x / 15x, flat. Cash-sorting/NIM overhang keeps near-term cash rate-dependent. Trim. Cat 3."},
+{n:"NNN REIT",tk:"NYSE:NNN",cat:4,g:["~","F","F","~"],pe:23.3,pef:22.7,pb:2.0,dy:5.2,dd:-5,nw:false,v:"Single-tenant net-lease retail; 23x LTM / 23x fwd, 5.2% yield, only down 5%. Commoditised, rate-sensitive, no escalator that outruns the discount rate. Sell/Ignore."},
+{n:"Prologis",tk:"NYSE:PLD",cat:2,g:["P","F","P","F"],pe:31.3,pef:40.3,pb:2.4,dy:3.0,dd:-8,nw:false,v:"Logistics scarcity + mark-to-market rent real, but 31x LTM / 40x FWD, TEV/EBITDA 26x, only down 8% — price banks the growth. Own-the-earnings Cat 2."},
+{n:"UnitedHealth Group",tk:"NYSE:UNH",cat:3,g:["P","~","P","~"],pe:26.6,pef:19.4,pb:3.6,dy:2.2,dd:-11,nw:false,v:"Optum vertical-integration moat; down 11%, 27x LTM / 19x fwd. Open gate = the MLR/regulatory overhang. Dateable. Cat 3."},
+{n:"Fiserv",tk:"NASDAQGS:FISV",cat:3,g:["P","~","~","~"],pe:9.2,pef:6.7,pb:1.1,dy:null,dd:-61,nw:false,v:"CRASHED 61% to 9x LTM / 6.7x fwd. Clover forced-migration / organic-growth-inflation lawsuit is a live accounting overhang; Jana activist in; FCF real. Overhang-vs-impairment, not a clean sell. Cat 3 (corrected)."},
+{n:"BNP Paribas",tk:"ENXTPA:BNP",cat:3,g:["P","~","~","P"],pe:9.3,pef:9.1,pb:0.9,dy:4.6,dd:-0,nw:false,v:"Eurozone banking scale; 9.3x / 9.1x, 0.9x book, 4.6% yield, flat. Owned deposits but rate/macro-borrowed tailwind. Cheap; the cohort is a rate call. Cat 3."},
+{n:"ExxonMobil Holdings",tk:"NYSE:XOM",cat:3,g:["P","~","~","P"],pe:19.6,pef:12.6,pb:2.4,dy:2.7,dd:-14,nw:false,v:"Asset/tenure moat (Permian+Guyana); 20x LTM / 13x fwd, down 14%. Tailwind is borrowed commodity price, not owned. Cash returns real. Cat 3."},
+{n:"PepsiCo",tk:"NASDAQGS:PEP",cat:4,g:["~","F","F","~"],pe:18.2,pef:15.9,pb:8.6,dy:4.3,dd:-19,nw:false,v:"Down 19%, 18x LTM / 16x fwd, 4.3% yield — but the de-rate tracks fundamentals: NA foods -2%, margin down, Citi cut to Hold. Impairment signature. Sell (nearest the boundary; yield makes DDM case arguable)."},
+{n:"Microsoft",tk:"NASDAQGS:MSFT",cat:2,g:["P","F","P","F"],pe:27.2,pef:24.8,pb:8.2,dy:0.7,dd:-12,nw:false,v:"AI onto the moat (Azure+Copilot). 27x LTM / 25x fwd, only down 12% — price banks it. No mispricing. Own-the-earnings Cat 2."},
+{n:"Merck & Co.",tk:"NYSE:MRK",cat:3,g:["P","~","P","~"],pe:100.8,pef:14.9,pb:6.9,dy:2.6,dd:-5,nw:false,v:"Keytruda franchise; 101x LTM is a one-off charge distortion — 15x fwd is real. LOE patent-cliff (Qlex bridge) is the whole question. Impairment-vs-pipeline. Cat 3."},
+{n:"Lloyds Banking Group",tk:"LSE:LLOY",cat:3,g:["P","~","~","P"],pe:14.6,pef:10.5,pb:1.6,dy:3.4,dd:-1,nw:true,v:"NEW. UK high-street deposit franchise; 14.6x LTM / 10.5x fwd, 1.6x book, 3.4% yield, flat. Owned deposits but rate/macro-borrowed; UK-mortgage-cycle geared. Cat 3."},
+{n:"Sysco",tk:"NYSE:SYY",cat:2,g:["P","~","P","P"],pe:23.0,pef:16.8,pb:15.1,dy:2.6,dd:-8,nw:false,v:"Foodservice distribution-density moat; 23x LTM / 17x fwd, down 8% — in line with history. Owned share-gain + private-label. Genuinely fair. Ballast Cat 2."},
+{n:"Sony Group",tk:"TSE:6758",cat:2,g:["P","~","P","P"],pe:null,pef:16.4,pb:2.5,dy:1.0,dd:-25,nw:false,v:"Image-sensor near-monopoly + gaming IP + music; ~16x fwd, down 25%. De-rated cheaper than full price. Cat 2, drifting interesting."},
+{n:"Deutsche Post",tk:"XTRA:DHL",cat:4,g:["~","~","F","~"],pe:17.0,pef:16.3,pb:2.8,dy:3.4,dd:-5,nw:false,v:"Global logistics scale but express/parcel cyclical, competitive, capital-heavy; 17x / 16x, 3.4% yield, down 5%. No owned secular lever. Sell/Ignore."},
+{n:"Enel",tk:"BIT:ENEL",cat:4,g:["~","~","~","~"],pe:23.9,pef:13.5,pb:3.0,dy:4.9,dd:-3,nw:false,v:"Regulated-grid base but heavily levered + EM (LatAm); 24x LTM / 13.5x fwd, 4.9% yield. Transition tailwind policy-captured, not owned. Duplicates held Terna. Sell/Ignore."},
+{n:"Thermo Fisher Scientific Inc.",tk:"NYSE:TMO",cat:2,g:["P","~","P","~"],pe:31.1,pef:22.0,pb:4.1,dy:0.3,dd:-10,nw:false,v:"Razor-and-blade life-sci consumables moat; 31x LTM / 22x fwd, down 10%. Post-COVID destock mostly done. Quality at a fair-to-full price. Cat 2."},
+{n:"L3Harris Technologies",tk:"NYSE:LHX",cat:2,g:["P","~","P","~"],pe:28.9,pef:23.1,pb:2.7,dy:1.7,dd:-25,nw:false,v:"Defence-electronics prime; backlog-conversion owned. 29x LTM / 23x fwd, down 25% — the drawdown is the only reason to look, not a diagnosed overhang. Cat 2."},
+{n:"Texas Instruments",tk:"NASDAQGS:TXN",cat:2,g:["P","~","P","F"],pe:42.2,pef:28.7,pb:14.1,dy:2.0,dd:-17,nw:false,v:"Analog cost-lead moat, but 42x LTM / 29x fwd, TEV/EBITDA 27x — richly valued despite the FCF-trough narrative. The ramp is no longer cheap. Downgraded to Cat 2."},
+{n:"CDW",tk:"NASDAQGS:CDW",cat:4,g:["F","F","F","~"],pe:16.8,pef:12.5,pb:7.3,dy:1.8,dd:-18,nw:false,v:"IT reseller — margin on other firms' products; direct-to-cloud + agentic procurement erode it. 17x / 12.5x, down 18%. Rents the tailwind. Gate-3 structural fail. Sell."},
+{n:"United Overseas Bank",tk:"SGX:U11",cat:3,g:["P","~","P","P"],pe:15.7,pef:12.2,pb:1.5,dy:3.6,dd:-5,nw:false,v:"ASEAN cross-border franchise; 16x / 12x, 3.6% yield, down 5%. SE-Asia trade/wealth owned via network. Near Cat 2 on quality. Cat 3."},
+{n:"HDFC Bank",tk:"NSEI:HDFCBANK",cat:1,g:["P","~","P","P"],pe:14.4,pef:12.7,pb:1.9,dy:1.8,dd:-28,nw:false,v:"India financial-deepening via best deposit franchise; 14x LTM / 13x fwd, 1.9x book, down 28%. Post-merger NIM/CASA drag is the resolvable overhang. Cat 1 (local line NSEI)."},
+{n:"Meta Platforms",tk:"NASDAQGS:META",cat:1,g:["P","P","P","P"],pe:22.2,pef:18.4,pb:5.7,dy:0.4,dd:-26,nw:false,v:"Ad-targeting moat; down 26%, ~18x fwd. The AI-capex fear IS the Gate-2 overhang; spend lands on the owned ad engine with near-term payback. Cat 1."},
+{n:"London Stock Exchange Group",tk:"LSE:LSEG",cat:2,g:["P","F","P","P"],pe:31.2,pef:16.8,pb:2.3,dy:1.8,dd:-15,nw:false,v:"Index/data/analytics annuity; 31x LTM / 17x fwd, down 15%. Full multiple, superb quality, no mispricing. Own-the-earnings Cat 2."},
+{n:"Associated British Foods",tk:"LSE:ABF",cat:3,g:["~","P","~","P"],pe:15.8,pef:13.5,pb:1.3,dy:3.0,dd:-11,nw:false,v:"Primark value-retail engine buried in a sugar/grocery conglomerate; 16x / 13.5x, down 11%. SOTP overhang dilutes the owned tailwind. Cat 3."},
+{n:"Capgemini SE",tk:"ENXTPA:CAP",cat:1,g:["P","P","P","P"],pe:13.8,pef:8.2,pb:1.6,dy:3.1,dd:-29,nw:false,v:"IT-services where AI ADDS to value; DOWN 29% to 13.8x LTM / 8.2x fwd, PEG<1. The AI-services-compression fear IS the overhang. Deep European discount to Accenture. Strong Cat 1."},
+{n:"Roche Holding",tk:"SWX:ROP",cat:2,g:["P","~","P","P"],pe:23.8,pef:17.3,pb:8.9,dy:2.7,dd:-3,nw:false,v:"Diagnostics+oncology; 24x LTM / 17x fwd, down only 3%. Post-biosimilar overhang largely resolved. Quality compounder, fair price. Cat 2."},
+{n:"Vinci",tk:"ENXTPA:DG",cat:2,g:["P","~","P","P"],pe:13.9,pef:13.1,pb:2.3,dy:4.0,dd:-12,nw:false,v:"Concessions = inflation-linked annuity with owned escalators; 14x LTM / 13x fwd, 4% yield, down 12%. Fairly-priced infrastructure certainty. Cat 2."},
+{n:"PT Bank Rakyat Indonesia",tk:"IDX:BBRI",cat:1,g:["P","~","P","P"],pe:7.8,pef:7.7,pb:1.3,dy:11.5,dd:-29,nw:true,v:"NEW. Indonesian micro-lending franchise — a genuine owned moat (rural micro-credit distribution no one replicates); 7.8x LTM / 7.7x fwd, 11.5% yield (verify sustainability), down 29%. Financial-inclusion tailwind owned. Cat 1 candidate — needs the yield/asset-quality check."},
+{n:"UPM-Kymmene",tk:"HLSE:UPM",cat:3,g:["P","~","~","~"],pe:19.8,pef:14.2,pb:1.2,dy:6.4,dd:-16,nw:false,v:"Forest-asset moat + pulp/biofuels pivot; 20x / 14x, 6.4% yield, down 16%. Green-materials tailwind partly owned; pulp is a price-taker. Cycle gate open. Cat 3."},
+{n:"Salesforce",tk:"NYSE:CRM",cat:3,g:["P","~","~","~"],pe:22.4,pef:13.9,pb:4.6,dy:0.9,dd:-28,nw:false,v:"CRM system-of-record lock; down 28%, 22x LTM / 14x fwd. Agentforce = AI could transfer value away as much as onto the moat. Duration gate open. Cat 3."},
+{n:"Merck KGaA",tk:"XTRA:MRK",cat:2,g:["P","~","P","P"],pe:24.9,pef:17.6,pb:2.1,dy:1.5,dd:-2,nw:false,v:"Three legs; electronics-materials owns a real semis-consumables tailwind. 25x LTM / 18x fwd, down only 2%. Quality at fair price. Cat 2."},
+{n:"Koninklijke Philips",tk:"ENXTAM:PHIA",cat:3,g:["~","~","P","~"],pe:20.1,pef:14.3,pb:2.0,dy:3.7,dd:-17,nw:false,v:"Medical-imaging installed base a real moat; 20x / 14x, down 17%. Respironics recall overhang is the whole story — resolvable, not yet resolved. Cat 3."},
+{n:"Nintendo",tk:"TSE:7974",cat:3,g:["P","~","P","F"],pe:20.4,pef:21.4,pb:2.9,dy:2.9,dd:-50,nw:false,v:"IP moat irreplaceable, BUT down 50% and fwd 21x > LTM 20x — earnings expected to FALL and still 21x. Not a cheap de-rate; a hardware-cycle earnings decline priced richly. Downgraded to Cat 3 pending next-cycle catalyst."},
+{n:"AIA Group",tk:"SEHK:1299",cat:1,g:["P","~","P","P"],pe:16.9,pef:null,pb:2.4,dy:2.5,dd:-16,nw:false,v:"Pan-Asian life insurer; under-penetration owned via tied-agency; 17x LTM, P/B 2.4x, down 16%. China-reopening overhang partly re-rated but the drawdown reopened some value. Cat 1."},
+{n:"Pernod Ricard",tk:"ENXTPA:RI",cat:3,g:["P","~","~","~"],pe:12.2,pef:11.8,pb:1.1,dy:6.9,dd:-37,nw:false,v:"Premium-spirits brand moat; DOWN 37% to 12x LTM / 12x fwd, 6.9% yield. Premiumisation stalled on China+US destock — overhang vs structural is the open gate. Cat 3 (compelling watch)."},
+{n:"Aurizon Holdings",tk:"ASX:AZJ",cat:4,g:["~","F","F","P"],pe:24.5,pef:16.0,pb:1.8,dy:4.5,dd:-4,nw:false,v:"Coal-haulage rail — anti-tailwind; 24x LTM / 16x fwd, 4.5% yield, down only 4%. Secular trend runs backwards. Impairment. Most contestable sell — watchlist if you read bulk/iron-ore as a real offset."},
+{n:"Alibaba Group Holding",tk:"NYSE:BABA",cat:3,g:["~","P","~","P"],pe:20.1,pef:19.6,pb:1.9,dy:0.8,dd:-33,nw:false,v:"Cloud+commerce; commerce moat contested (PDD/Douyin), cloud the cleaner lever. 20x LTM, down 33%. Sovereign overhang, weaker franchise than Tencent. Watchlist junior. Cat 3."},
+{n:"Komatsu Ltd.",tk:"TSE:6301",cat:3,g:["P","~","~","P"],pe:17.0,pef:15.9,pb:1.8,dy:2.7,dd:-9,nw:false,v:"Mining/construction #2 with dealer+parts moat; 17x / 16x, down 9%. Tailwind partly owned via smart-machine data. Cyclical gate open. Cat 3."},
+{n:"Sundrug",tk:"TSE:9989",cat:3,g:["P","~","~","~"],pe:13.6,pef:12.6,pb:1.5,dy:3.6,dd:-26,nw:true,v:"NEW. Japanese drugstore chain; 14x / 13x, down 26%. Retail-density moat modest; aging-Japan tailwind partly owned. One open gate. Cat 3."},
+{n:"MatsukiyoCocokara & Co.",tk:"TSE:3088",cat:3,g:["P","~","P","~"],pe:17.3,pef:15.8,pb:1.8,dy:2.3,dd:-29,nw:true,v:"NEW. Japan drugstore leader post-merger; 17x / 16x, down 29%. Inbound-tourism + aging tailwind owned via store network; integration synergy the open gate. Cat 3."},
+{n:"Tencent Holdings",tk:"SEHK:700",cat:3,g:["P","P","~","P"],pe:17.1,pef:null,pb:3.5,dy:1.1,dd:-28,nw:false,v:"WeChat super-app moat elite; 17x LTM, down 28%. The whole gate is the sovereign/regulatory overhang. Cheap, one fatal-adjacent gate. Watch, senior to Alibaba. Cat 3."},
+{n:"Workday",tk:"NASDAQGS:WDAY",cat:3,g:["P","~","~","~"],pe:53.1,pef:15.3,pb:6.4,dy:null,dd:-32,nw:false,v:"HCM/financials switching costs; 53x LTM / 15x fwd (huge normalisation priced), down 32%. Same AI-disintermediation question, unresolved. Cat 3."},
+{n:"Midea Group",tk:"SZSE:000333",cat:4,g:["~","~","F","P"],pe:14.7,pef:13.7,pb:2.8,dy:5.0,dd:-5,nw:false,v:"Appliance scale but low-moat, price-competitive, no owned lever; 15x / 14x, 5% yield, down only 5%. Cheap-for-a-reason. Sell/Ignore."},
+{n:"Samsung Electronics",tk:"KOSE:A005930",cat:1,g:["P","~","P","P"],pe:10.8,pef:3.8,pb:2.8,dy:0.4,dd:-34,nw:false,v:"Memory+foundry scale; DOWN 34%, 10.8x LTM but 3.8x FWD — the market prices a massive DRAM/HBM earnings recovery. The memory-cycle turn IS the dateable overhang. Strong Cat 1 (NOTE: this is common A005930, not the pref)."},
+{n:"Sanofi",tk:"ENXTPA:SAN",cat:1,g:["P","P","P","P"],pe:22.8,pef:8.5,pb:1.3,dy:5.5,dd:-18,nw:false,v:"22.8x LTM to 8.5x FWD — a huge expected earnings jump as the LOE bridge clears; down 18%, 5.5% yield. The pipeline-bridge overhang IS the mispricing. Upgraded to Cat 1."},
+{n:"Taiwan Semiconductor Manufacturing",tk:"TWSE:2330",cat:1,g:["P","~","P","P"],pe:28.1,pef:19.3,pb:9.7,dy:1.0,dd:-5,nw:false,v:"Leading-edge foundry near-monopoly = hard process moat; AI transmits through owned nodes. 28x LTM / 19x fwd on ~30% growth, down only 5%. Fairly priced for the runway. Cat 1."},
+{n:"Alphabet Inc.",tk:"NASDAQGS:GOOGL",cat:1,g:["P","P","P","P"],pe:18.2,pef:27.3,pb:7.1,dy:0.2,dd:-11,nw:false,v:"Search/YouTube ad annuity, cloud +82%, $514bn backlog. LTM 18x flattered by investment gains; fwd 27x is the honest number. Down 11%. The AI-disruption fear is the overhang on a wide moat. Cat 1."},
+{n:"Cellnex Telecom",tk:"BME:CLNX",cat:4,g:["~","F","F","F"],pe:null,pef:null,pb:1.5,dy:2.2,dd:-21,nw:false,v:"Tower roll-up; growth engine was M&A+leverage, not owned. LTM loss-making, down 21%. Serial-acquirer fails Gate 3. Sell."},
+{n:"Zoetis Inc.",tk:"NYSE:ZTS",cat:1,g:["P","~","P","P"],pe:12.2,pef:10.7,pb:9.7,dy:2.8,dd:-54,nw:false,v:"Animal-health + vet lock; ~50% ROE (P/B 9.7x). Crashed 54%, now 12x LTM / 11x fwd vs a ~35x history. The derm/parasiticide competition = the overhang-vs-impairment deep-dive. Cat 1 (corrected)."},
+{n:"DuPont de Nemours",tk:"NYSE:DD",cat:4,g:["~","F","F","~"],pe:null,pef:19.5,pb:1.4,dy:1.6,dd:-41,nw:false,v:"Serial-restructuring — thesis is always the next split. LTM negative (charges), 19.5x fwd, down 41%. No owned mechanism survives the surgery. Sell on mechanism (a value buyer could disagree on price)."},
+{n:"Dollar Tree",tk:"NASDAQGS:DLTR",cat:4,g:["F","F","F","~"],pe:20.2,pef:18.0,pb:7.1,dy:null,dd:-10,nw:false,v:"Fixed-price-point cage; comps 3-4%, can't price, Family Dollar unwound at a loss. 20x / 18x, only down 10%. Trade-down thesis, worst vehicle. Sell."},
+{n:"Hypera",tk:"BOVESPA:HYPE3",cat:3,g:["P","~","P","~"],pe:8.1,pef:7.4,pb:1.1,dy:5.2,dd:-23,nw:false,v:"Brazilian branded-generics distribution moat; 8x LTM / 7x fwd, down 23%, 5.2% yield. Tailwind owned via detailing network. Working-capital overhang — watch destock. Cat 3."},
+{n:"CNH Industrial",tk:"NYSE:CNH",cat:4,g:["~","~","F","F"],pe:43.2,pef:18.9,pb:1.7,dy:0.9,dd:-19,nw:false,v:"Ag/construction #2 to Deere; 43x LTM / 19x fwd, TEV/EBITDA 32x, down 19% — cyclical trough optically expensive. No owned lever. Sell."}
+];
+
+const LIKE=[
+{n:"Zoetis",tk:"NYSE:ZTS",cval:"12.2x LTM / 10.7x fwd · P/B 9.7x · down 54%",g:[["G1","P"],["G2","~"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>The clearest correction in the book. Crashed <strong>54% from its high</strong> to 12x trailing / 11x forward, against a franchise still earning a ~9.7x price-to-book (i.e. huge ROE). Animal-health category leadership and the vet-channel lock are intact; pet-humanisation transmits through owned brands.</p><p>The whole deep-dive is the Gate-2 question: is the derm/parasiticide OTC-and-generic competition a <strong>resolvable step-down</strong> or a <strong>permanent impairment</strong>? The forward multiple barely below trailing says the market isn't pricing collapse — but the 54% drawdown says fear is real.</p>",
+so:"A de-rate this violent on a still-elite-ROE franchise is the Marks setup — quality fallen far enough out of favour to be interesting. But the lean must be confirmed on segment revenue: if Apoquel/Simparica erosion is structural, it's impairment. Needs the product-line print."},
+{n:"Sanofi",tk:"ENXTPA:SAN",cval:"22.8x LTM / 8.5x fwd · 5.5% yield · down 18%",g:[["G1","P"],["G2","P"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>The forward number reframes it. <strong>22.8x trailing collapses to 8.5x forward</strong> — the market expects a step-change in earnings as the LOE bridge clears and Dupixent scales, and you collect a 5.5% yield while you wait. Down 18%.</p><p>That trailing-to-forward gap <em>is</em> the Gate-2 overhang: the market is anchored on the depressed current earnings and the consumer-health separation noise, not the pipeline inflection priced into forward estimates.</p>",
+so:"Consensus sees a patent-cliff pharma at a full trailing multiple. The variant read: at 8.5x forward with a 5.5% yield, you're paid to hold through a pipeline re-rating the trailing optics disguise. The risk is the forward estimates being too optimistic — that's the thing to stress-test."},
+{n:"Samsung Electronics",tk:"KOSE:A005930",cval:"10.8x LTM / 3.8x fwd · down 34%",g:[["G1","P"],["G2","~"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>The single most striking forward multiple in the sheet: <strong>10.8x trailing to 3.8x forward</strong>, down 34%. The market is pricing an enormous memory-cycle earnings recovery (HBM/DRAM up-cycle) plus foundry. The HBM/AI-memory tailwind is owned via leading-edge capacity.</p><p>Gate 2: the open, dateable question is whether the memory-cycle turn and the foundry-vs-TSMC gap close on the timeline the 3.8x forward implies.</p>",
+so:"First-order: 'cyclical memory, cheap for a reason.' The variant angle: 3.8x forward is either the buy of the book or a sign consensus is wildly optimistic on the DRAM turn — the entire thesis is which. NOTE: the sheet resolved the common line (A005930); the fund holds the pref (A005935), which trades at a further discount, strengthening the value case."},
+{n:"Capgemini",tk:"ENXTPA:CAP",cval:"13.8x LTM / 8.2x fwd · PEG<1 · down 29%",g:[["G1","P"],["G2","P"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>The contrarian AI read, and cheap on verified numbers: <strong>8.2x forward, down 29%</strong>, PEG under 1. Where consensus fears AI guts IT-services economics, the implementation layer is where enterprise AI spend lands — someone integrates it into legacy estates.</p><p>The de-rate <em>is</em> the Gate-2 overhang. The honest bear case to weigh: if AI compresses billable hours faster than it grows project volume, 8x is right and it's a value trap.</p>",
+so:"First-order: 'AI deflates consulting rates.' Variant: AI raises project volume and complexity faster than it compresses pricing. At 8x forward vs Accenture's premium, the market prices the deflation and ignores the volume offset, at a European discount."},
+{n:"Meta Platforms",tk:"NASDAQGS:META",cval:"22.2x LTM / 18.4x fwd · down 26%",g:[["G1","P"],["G2","P"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>Ad-targeting moat plus owned reach; <strong>down 26% to ~18x forward</strong> on AI-capex fear after guidance pushed spending higher. Strong revenue growth continues underneath.</p><p>The capex overhang is the resolvable Gate-2 question — the market prices the spend as value-destructive before the return shows up.</p>",
+so:"Consensus: 'capex black hole.' Variant: Meta's AI spend lands on the owned ad engine — better targeting converts directly to revenue per user, a nearer-term payback than a hyperscaler's. The market prices Meta's capex like AWS's and mis-times the feedback loop."},
+{n:"Alphabet",tk:"NASDAQGS:GOOGL",cval:"18.2x LTM / 27.3x fwd · down 11%",g:[["G1","P"],["G2","P"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>Search/YouTube ad annuity; cloud grew ~82% with a $514bn backlog. Read the multiple carefully: <strong>the 18x LTM is flattered by one-off investment gains; the 27x forward is the honest figure</strong> as earnings normalise. Down 11% on AI-disruption fear.</p><p>That fear is the Gate-2 overhang — a resolvable misread (AI Mode already past a billion MAU) priced as existential.</p>",
+so:"Consensus frames AI as search's disruptor. Variant: Alphabet is arguably the best-positioned full-stack AI winner — owned models, cloud, distribution — getting a disruption discount on the one incumbent whose moat AI widens. (Honesty flag: on forward earnings it's less of a bargain than the trailing optics suggest.)"},
+{n:"TSMC",tk:"TWSE:2330",cval:"28.1x LTM / 19.3x fwd · down only 5%",g:[["G1","P"],["G2","~"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>Leading-edge foundry near-monopoly — a hard process moat through which the AI/compute tailwind transmits regardless of which chip designer wins. <strong>19x forward on ~30% expected growth</strong>, and notably down only 5% — the one Cat-1 name that <em>hasn't</em> de-rated.</p><p>Gate 2 is partial precisely because there's no drawdown overhang; the case is quality + owned mechanism, not a discount.</p>",
+so:"First-order: 'AI chips.' Variant: node scarcity gives pricing power, so margin expands with mix, not just units. The geopolitical tail is the honest discount and it's already priced. (Sheet shows the Taiwan local line 2330, not the ADR.)"},
+{n:"HDFC Bank",tk:"NSEI:HDFCBANK",cval:"14.4x LTM / 12.7x fwd · 1.9x book · down 28%",g:[["G1","P"],["G2","~"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>India's financial-deepening decade owned through the best deposit franchise. <strong>Down 28%</strong> to 14x earnings, 1.9x book — the market is still discounting the post-merger digestion.</p><p>Gate 2: the NIM/CASA drag from absorbing HDFC Ltd is a mechanical, self-liquidating mix-shift, not a credit impairment.</p>",
+so:"Consensus fixates on near-term margin dilution. Variant: it's a self-liquidating funding transition — as high-cost borrowed funds roll off and deposits refill the book, NIM re-rates with no change in franchise quality. The crowd extrapolates a transitional trough."},
+{n:"AIA Group",tk:"SEHK:1299",cval:"16.9x LTM · P/B 2.4x · down 16%",g:[["G1","P"],["G2","~"],["G3","P"],["G4","P"]],cat:"Cat 1",
+body:"<p>Pan-Asian life insurer whose moat is a tied-agency force decades in the making, with an under-penetration tailwind that transmits through that owned channel and compounds embedded value. Down 16% — enough of a pullback to reopen some value after the earlier re-rating.</p>",
+so:"Consensus treats AIA as a China-reopening beta. Variant: the durable driver is SE-Asia + India agency expansion, independent of the mainland cycle. The 16% drawdown is a better entry than the flat-to-up tape of a year ago."},
+{n:"Bank Rakyat Indonesia",tk:"IDX:BBRI",cval:"7.8x LTM / 7.7x fwd · 11.5% yield · down 29%",g:[["G1","P"],["G2","~"],["G3","P"],["G4","P"]],cat:"Cat 1 (NEW)",
+body:"<p>A fund holding we hadn't reviewed, and it's a genuine Cat-1 candidate. Indonesian <strong>micro-lending franchise</strong> — a real owned moat: rural micro-credit distribution at a density no one replicates, riding the financial-inclusion tailwind. <strong>7.8x earnings, down 29%, an 11.5% headline yield.</strong></p><p>Gate 2 partial pending one check: that 11.5% yield and the micro-loan asset quality need verifying — a yield that high can signal either deep value or a market pricing credit stress.</p>",
+so:"First-order EM-bank discount. Variant: the micro-lending book is a structurally higher-margin, harder-to-replicate franchise than a normal bank — but the whole thesis hinges on whether the 29% drawdown reflects a resolvable rate/FX overhang or deteriorating micro-loan credit. Verify asset quality before backing."}
+];
+
+const SELL=[
+{n:"Dollar Tree",tk:"NASDAQGS:DLTR",cval:"20.2x LTM / 18.0x fwd · down only 10%",g:[["G1","F"],["G2","F"],["G3","F"],["G4","~"]],
+body:"<p>The cleanest sell, and note it's <strong>only down 10%</strong> at 20x — not cheap-and-broken, just structurally weak. The fixed-price-point model is the cage: it can't price in an inflationary decade, comps run 3-4%, and Family Dollar was unwound at a loss. The trade-down tailwind is real; this is the worst vehicle for it.</p>",
+swap:"<strong>Dollar General</strong> (cleaner banner, rural-density moat) is the like-for-like, or consolidate the defensive sleeve into <strong>Sysco</strong> (already held, verified fair at 17x fwd) — distribution-density economics instead of a broken pricing model."},
+{n:"CDW",tk:"NASDAQGS:CDW",cval:"16.8x LTM / 12.5x fwd · down 18%",g:[["G1","F"],["G2","F"],["G3","F"],["G4","~"]],
+body:"<p>A value-added reseller — margin sits on other firms' products, the exact layer agentic procurement and direct-to-cloud erode. The IT-spend tailwind is real but CDW rents it; Gate 3 fails structurally. This is a sell on <em>mechanism</em>, not the modest drawdown.</p>",
+swap:"<strong>Accenture</strong> captures the same enterprise-tech-spend trend where value is sticky and AI adds to the moat — or concentrate into <strong>Capgemini</strong> (already held, 8x fwd), the same thesis at a European value multiple."},
+{n:"DuPont",tk:"NYSE:DD",cval:"LTM negative / 19.5x fwd · down 41%",g:[["G1","~"],["G2","F"],["G3","F"],["G4","~"]],
+body:"<p>Serial-restructuring — the thesis is perpetually the next split, a management-execution bet not a durable cash annuity. LTM earnings negative on charges, 19.5x forward, down 41%. No owned mechanism survives the surgery. Sell on <em>mechanism</em>; a value buyer could disagree on the post-split price.</p>",
+swap:"<strong>Air Liquide</strong> or <strong>Linde</strong> — take-or-pay industrial-gas contracts, oligopoly pricing, decades-long distributable-cash certainty. Same materials exposure, vastly cleaner cash-flow shape for a DDM shop."},
+{n:"CNH Industrial",tk:"NYSE:CNH",cval:"43.2x LTM / 18.9x fwd · TEV/EBITDA 32x · down 19%",g:[["G1","~"],["G2","~"],["G3","F"],["G4","F"]],
+body:"<p>Ag/construction #2 behind Deere; 43x trailing / 19x forward and TEV/EBITDA 32x flag a cyclical trough that's optically expensive on current earnings. No owned secular lever — the down-cycle is impairment-adjacent, not an overhang.</p>",
+swap:"For genuine industrial quality with an owned tailwind, the held <strong>Komatsu</strong> (smart-machine data, autonomy) expresses the theme with a real dealer+parts moat."},
+{n:"Cellnex",tk:"BME:CLNX",cval:"LTM loss-making · down 21%",g:[["G1","~"],["G2","F"],["G3","F"],["G4","F"]],
+body:"<p>European tower roll-up; the growth engine was M&A plus leverage, not an owned mechanism — you can't name a data-traffic tailwind that accrues to <em>this</em> buyer over any acquirer. LTM loss-making. Serial-acquirer structure fails Gate 3 by construction.</p>",
+swap:"For the mobile-data tailwind without roll-up leverage, an owned-infrastructure name with organic escalators is cleaner — though honestly this theme is optional for a value mandate, not a must-own."},
+{n:"NNN REIT",tk:"NYSE:NNN",cval:"23.3x LTM / 22.7x fwd · 5.2% yield · down only 5%",g:[["G1","~"],["G2","F"],["G3","F"],["G4","~"]],
+body:"<p>Single-tenant net-lease retail; flat forward multiple, 5.2% yield, <strong>down only 5%</strong> — a fully-priced bond proxy with equity downside. No escalator that outruns the discount rate, plus tenant-concentration and physical-retail tail risk.</p>",
+swap:"Lean into <strong>Prologis</strong> (already held) for a contractual mark-to-market rent escalator and a superior tailwind — though note PLD itself is now rich at 40x fwd. For pure net-lease, <strong>Realty Income</strong> beats NNN on scale and cost of capital."},
+{n:"PepsiCo",tk:"NASDAQGS:PEP",cval:"18.2x LTM / 15.9x fwd · 4.3% yield · down 19%",g:[["G1","~"],["G2","F"],["G3","F"],["G4","~"]],
+body:"<p>Down 19% to 16x forward, 4.3% yield — but the de-rate <em>tracks the fundamentals</em>: NA foods volume -2%, margin compression, Citi cut to Hold on soft North America. That's the impairment signature, not a sentiment overshoot. Nearest the boundary of the sells, and the yield makes the DDM case arguable.</p>",
+swap:"For low-beta ballast with an intact volume story, <strong>Sysco</strong> (already held, verified fair) is the cleaner defensive expression than paying up for PEP's declining core."},
+{n:"Enel",tk:"BIT:ENEL",cval:"23.9x LTM / 13.5x fwd · 4.9% yield · down only 3%",g:[["G1","~"],["G2","~"],["G3","~"],["G4","~"]],
+body:"<p>Regulated-grid base is fine but the balance sheet is heavily levered with EM (LatAm) exposure, and <strong>down only 3%</strong> — no overhang, just a policy-captured transition tailwind that isn't owned. Duplicates the held Terna at worse quality.</p>",
+swap:"The held <strong>Terna</strong> and <strong>VINCI</strong> express regulated-infrastructure with cleaner balance sheets and owned escalators. Enel adds leverage and EM risk without an owned mechanism."},
+{n:"Deutsche Post DHL",tk:"XTRA:DHL",cval:"17.0x LTM / 16.3x fwd · 3.4% yield · down only 5%",g:[["G1","~"],["G2","~"],["G3","F"],["G4","~"]],
+body:"<p>Global logistics scale, but express/parcel is cyclical, competitive and capital-heavy with no owned secular lever the tailwind accrues to specifically. Flat forward multiple, down only 5% — fairly priced and structurally ordinary.</p>",
+swap:"For an infrastructure-annuity with owned pricing, the held <strong>VINCI</strong> concession model is the cleaner expression of durable transport-linked cash flow."},
+{n:"Midea Group",tk:"SZSE:000333",cval:"14.7x LTM / 13.7x fwd · 5% yield · down only 5%",g:[["G1","~"],["G2","~"],["G3","F"],["G4","P"]],
+body:"<p>Appliance-manufacturing scale is real but it's a low-moat, price-competitive category with no owned secular lever. Down only 5% at 14x — cheap-for-a-reason on franchise durability, not a mispricing.</p>",
+swap:"If Chinese-consumer exposure is wanted, the held <strong>Tencent</strong> (watchlist) expresses it through a genuine super-app moat rather than commodity manufacturing."},
+{n:"Aurizon",tk:"ASX:AZJ",cval:"24.5x LTM / 16.0x fwd · 4.5% yield · down only 4%",g:[["G1","~"],["G2","F"],["G3","F"],["G4","P"]],
+body:"<p>Coal-haulage rail — an anti-tailwind. The secular trend runs backwards through the franchise, and at <strong>down only 4%</strong> the market isn't offering a discount for that terminal risk. Impairment, not overhang. The most contestable sell: if you read iron-ore/bulk haulage as a genuine offset, it's a watchlist name, not this tab — flagging for your call.</p>",
+swap:"For an infrastructure-annuity with a tailwind pointing the right way, the held <strong>VINCI</strong> concession model or a grid utility with escalators. A rail asset tied to a declining commodity sits awkwardly in a durable-cash mandate."}
+];
+
+function tick(v){const c=v==="P"?"tp":v==="F"?"tf":"tx";const ch=v==="P"?"P":v==="F"?"F":"~";return `<span class="tick ${c}">${ch}</span>`;}
+const CN={1:"Cat 1",2:"Cat 2",3:"Cat 3",4:"Cat 4"},CK={1:"k1",2:"k2",3:"k3",4:"k4"};
+function fmt(x){return x===null?'<span style="color:var(--slate)">–</span>':x.toFixed(1);}
+function ddfmt(x){if(x===null)return '–';const c=x<=-25?'dd-bad':x<=-15?'dd-mid':'';return `<span class="${c}">${x.toFixed(0)}</span>`;}
+function renderM(f){
+ const b=HOLDINGS.filter(h=>f==="all"||String(h.cat)===f).sort((a,b)=>a.cat-b.cat||a.n.localeCompare(b.n)).map(h=>`
+ <tr><td><span class="co">${h.n}${h.nw?'<span class=nwtag>NEW</span>':''}</span><span class="tkr">${h.tk}</span></td>
+ <td class="g">${tick(h.g[0])}</td><td class="g">${tick(h.g[1])}</td><td class="g">${tick(h.g[2])}</td><td class="g">${tick(h.g[3])}</td>
+ <td class="num">${fmt(h.pe)}</td><td class="num">${fmt(h.pef)}</td><td class="num">${fmt(h.pb)}</td><td class="num">${fmt(h.dy)}</td><td class="num">${ddfmt(h.dd)}</td>
+ <td><span class="cat-tag ${CK[h.cat]}">${CN[h.cat]}</span></td><td class="verdict">${h.v}</td></tr>`).join("");
+ document.getElementById("mbody").innerHTML=b;}
+function gc(a){return a.map(([l,v])=>{const c=v==="P"?"tp":v==="F"?"tf":"tx";const t=v==="P"?"pass":v==="F"?"fail":"part";return `<span class="cg ${c}"><span class="lb">${l}</span> ${t}</span>`;}).join("");}
+function renderL(){document.getElementById("likegrid").innerHTML=LIKE.map(c=>`
+ <div class="card like"><div class="chd"><div><span class="cnm">${c.n}</span><div class="cval">${c.cval}</div></div>
+ <span class="cat-tag k1">${c.cat}</span></div><div class="cgates">${gc(c.g)}</div>
+ <div class="cbody">${c.body}</div><div class="cso"><span class="sl">Second-order · where we diverge</span>${c.so}</div></div>`).join("");}
+function renderS(){document.getElementById("sellgrid").innerHTML=SELL.map(c=>`
+ <div class="card sell"><div class="chd"><div><span class="cnm">${c.n}</span><div class="cval">${c.cval}</div></div>
+ <span class="cat-tag k4">Sell / Ignore</span></div><div class="cgates">${gc(c.g)}</div>
+ <div class="cbody">${c.body}</div><div class="cswap"><span class="sl">Cleaner expression of the thesis</span>${c.swap}</div></div>`).join("");}
+document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".pane").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}));
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+ document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");renderM(c.dataset.f);}));
+renderM("all");renderL();renderS();
+</script></body></html>
